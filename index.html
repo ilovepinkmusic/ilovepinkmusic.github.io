@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-side="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I LOVE PINK — two sides, one color</title>
+  <meta name="description" content="Two sides. One color. One beautifully unpredictable mind. I LOVE PINK lives somewhere between sugary pop melodies and dark, late-night sounds.">
+  <meta name="theme-color" content="#0a0008">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I LOVE PINK">
+  <meta property="og:description" content="Two sides. One color. One beautifully unpredictable mind.">
+  <meta property="og:image" content="https://ilovepinkmusic.com/img/og.jpg">
+  <meta property="og:url" content="https://ilovepinkmusic.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MusicGroup","name":"I LOVE PINK","url":"https://ilovepinkmusic.com/",
+   "sameAs":["https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ","https://music.apple.com/tr/artist/i-love-pink/6840121267",
+   "https://www.youtube.com/@ilovepinkmusic","https://www.instagram.com/ilovepinkmusic","https://www.tiktok.com/@ilovepinkmusic",
+   "https://www.musixmatch.com/artist/I-LOVE-PINK"]}
+  </script>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="mark" href="#top" aria-label="I LOVE PINK, home">I&nbsp;<span class="heart">♥</span>&nbsp;PINK</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#sides">Two sides</a>
+      <a href="#listen">Listen</a>
+      <a href="#follow">Follow</a>
+    </nav>
+    <button class="flip" id="flip" type="button" aria-label="Switch side">
+      <span class="flip-sweet">SWEET</span><span class="flip-knob" aria-hidden="true"></span><span class="flip-dark">DARK</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO: one face, two sides. Drag (or move) the seam. -->
+    <section class="hero" id="hero" aria-label="I LOVE PINK">
+      <div class="half half-dark">
+        <img src="img/portrait.jpg" alt="I LOVE PINK artwork: a boy with star headphones and a neon crown, in pink light" width="1254" height="1254">
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="half half-sweet" aria-hidden="true">
+        <img src="img/portrait.jpg" alt="" width="1254" height="1254">
+        <div class="sparkle"></div>
+      </div>
+      <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Move between the sweet side and the dark side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="seam-grip">♥</span>
+      </div>
+
+      <p class="hud hud-l">// SIDE A · SUGAR</p>
+      <p class="hud hud-r">SIDE B · AFTER DARK //</p>
+      <div class="hero-type">
+        <h1 class="logo" data-text="I LOVE PINK">I LOVE PINK</h1>
+        <p class="tag">Two sides. One color. One beautifully unpredictable mind.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ" target="_blank" rel="noopener">Play on Spotify</a>
+          <a class="btn btn-ghost" href="#sides">Pick a side</a>
+        </div>
+      </div>
+      <a class="scroll" href="#sides" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>glitter</span><i>✦</i><span>deep bass</span><i>♥</i><span>butterflies</span><i>✦</i><span>neon lights</span><i>♥</i><span>sweetness</span><i>✦</i><span>beautiful chaos</span><i>♥</i>
+        <span>glitter</span><i>✦</i><span>deep bass</span><i>♥</i><span>butterflies</span><i>✦</i><span>neon lights</span><i>♥</i><span>sweetness</span><i>✦</i><span>beautiful chaos</span><i>♥</i>
+      </div>
+    </div>
+
+    <!-- TWO SIDES -->
+    <section class="sides" id="sides">
+      <article class="side side-sweet reveal">
+        <p class="side-no">A</p>
+        <h2><span class="script">the</span> Sweet side</h2>
+        <p>Playful, colorful, romantic and impossible to get out of your head.</p>
+        <p class="whisper">Sometimes it’s all glitter, sweetness and butterflies.</p>
+        <ul class="chips"><li>sugary pop</li><li>glitter</li><li>butterflies</li><li>romance</li></ul>
+        <button class="side-go" type="button" data-go="sweet">Turn the lights on</button>
+      </article>
+      <div class="vs" aria-hidden="true">
+        <span>×</span>
+      </div>
+      <article class="side side-dark reveal">
+        <p class="side-no">B</p>
+        <h2><span class="script">the</span> Dark side</h2>
+        <p>Moody, atmospheric, mysterious and a little dangerous.</p>
+        <p class="whisper">Sometimes it’s neon lights, deep bass and beautiful chaos.</p>
+        <ul class="chips"><li>late-night</li><li>neon</li><li>deep bass</li><li>chaos</li></ul>
+        <button class="side-go" type="button" data-go="dark">Turn the lights off</button>
+      </article>
+    </section>
+
+    <section class="manifesto reveal" aria-label="About">
+      <p>Two different personalities.<br>Two completely different sounds.<br><em>No rules about what comes next.</em></p>
+      <p class="agree">But there’s one thing they both agree on:</p>
+      <p class="big glitch" data-text="They both love pink.">They both love pink.</p>
+    </section>
+
+    <!-- LISTEN: the artist embed keeps itself current; nothing here names a song. -->
+    <section class="listen" id="listen">
+      <div class="listen-head reveal">
+        <p class="hud">// NOW PLAYING</p>
+        <h2>Press play.<br><span>Find out which side you’re on.</span></h2>
+      </div>
+      <div class="player reveal">
+        <div class="player-frame">
+          <iframe title="I LOVE PINK on Spotify" src="https://open.spotify.com/embed/artist/6HPhivVMRqlrlAq3hf3kZJ?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="stores reveal">
+        <a href="https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ" target="_blank" rel="noopener">Spotify <span>↗</span></a>
+        <a href="https://music.apple.com/tr/artist/i-love-pink/6840121267" target="_blank" rel="noopener">Apple Music <span>↗</span></a>
+        <a href="https://www.youtube.com/@ilovepinkmusic" target="_blank" rel="noopener">YouTube <span>↗</span></a>
+        <a href="https://www.musixmatch.com/artist/I-LOVE-PINK" target="_blank" rel="noopener">Lyrics · Musixmatch <span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- FOLLOW -->
+    <section class="follow" id="follow">
+      <div class="banner reveal">
+        <img src="img/banner.jpg" alt="I LOVE PINK banner: hearts, crowns, butterflies and graffiti in neon pink" width="2048" height="768" loading="lazy">
+      </div>
+      <h2 class="reveal">@ilovepinkmusic</h2>
+      <div class="socials reveal">
+        <a class="soc" href="https://www.instagram.com/ilovepinkmusic" target="_blank" rel="noopener"><span class="soc-k">IG</span><span class="soc-n">Instagram</span></a>
+        <a class="soc" href="https://www.tiktok.com/@ilovepinkmusic" target="_blank" rel="noopener"><span class="soc-k">TT</span><span class="soc-n">TikTok</span></a>
+        <a class="soc" href="https://www.youtube.com/@ilovepinkmusic" target="_blank" rel="noopener"><span class="soc-k">YT</span><span class="soc-n">YouTube</span></a>
+        <a class="soc" href="https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ" target="_blank" rel="noopener"><span class="soc-k">SP</span><span class="soc-n">Spotify</span></a>
+        <a class="soc" href="https://music.apple.com/tr/artist/i-love-pink/6840121267" target="_blank" rel="noopener"><span class="soc-k">AM</span><span class="soc-n">Apple Music</span></a>
+        <a class="soc" href="https://www.musixmatch.com/artist/I-LOVE-PINK" target="_blank" rel="noopener"><span class="soc-k">MX</span><span class="soc-n">Musixmatch</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-big">They both love pink. <span class="heart">💗</span></p>
+    <p class="foot-small">© <span id="year">2026</span> I LOVE PINK · ilovepinkmusic.com</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
