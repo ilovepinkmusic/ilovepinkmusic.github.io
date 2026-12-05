@@ -285,7 +285,7 @@ h2 { font: 800 clamp(2.2rem, 6vw, 4.6rem)/.95 var(--display); letter-spacing: -.
 .banner img { width: 100%; transition: transform 1.2s var(--ease); }
 .banner:hover img { transform: scale(1.03); }
 html[data-side="sweet"] .banner img { filter: invert(1) hue-rotate(180deg) saturate(.8) brightness(1.05); }
-.follow h2 { font-size: clamp(1.6rem, 7.6vw, 5.4rem); overflow-wrap: anywhere; }
+.follow h2 { font-size: clamp(1.25rem, 6.4vw, 5.4rem); letter-spacing: -.04em; white-space: nowrap; }
 .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 2rem; }
 .soc {
   position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.4rem; text-decoration: none; text-align: left;
