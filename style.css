@@ -294,7 +294,15 @@ html[data-side="sweet"] .banner img { filter: invert(1) hue-rotate(180deg) satur
 .soc::after { content: "↗"; margin-left: auto; color: var(--pink); transition: transform .35s var(--ease); }
 .soc:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 0 32px rgba(255, 45, 149, .35); }
 .soc:hover::after { transform: translate(3px, -3px); }
-.soc-k { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--pink); color: #fff; font: 700 .8rem/1 var(--mono); letter-spacing: .05em; box-shadow: 0 0 18px rgba(255, 45, 149, .55); flex: none; }
+.soc-k {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; flex: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 45, 149, .22), rgba(7, 0, 10, .9) 70%);
+  border: 1px solid var(--pink); box-shadow: 0 0 14px rgba(255, 45, 149, .55), inset 0 0 12px rgba(255, 45, 149, .35);
+}
+.soc-k svg { width: 26px; height: 26px; fill: #ff5cb8; filter: drop-shadow(0 0 3px #ff2d95) drop-shadow(0 0 8px rgba(255, 45, 149, .8)); transition: fill .3s, filter .3s; }
+.soc:hover .soc-k svg { fill: #fff; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ff2d95); animation: flicker .9s steps(1) 1; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 10% { opacity: .35; } 20% { opacity: 1; } 32% { opacity: .5; } 40% { opacity: 1; } }
+.follow .hud { margin-bottom: .6rem; }
 .soc-n { font: 700 1.05rem/1.2 var(--display); }
 
 /* ---------- footer ---------- */
