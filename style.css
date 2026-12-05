@@ -327,6 +327,7 @@ html[data-side="sweet"] .banner img { filter: invert(1) hue-rotate(180deg) satur
   .vs { margin: -6px 0; }
   .listen { grid-template-columns: 1fr; }
   .socials { grid-template-columns: repeat(2, 1fr); }
+  .soc:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* nine links: the last one alone spans the row */
   .hud-l, .hud-r { top: 74px; font-size: .56rem; letter-spacing: .16em; }
 }
 @media (max-width: 420px) {
