@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MusicGroup","genre":["Dark pop","Alternative"],"name":"I LOVE PINK","url":"https://ilovepinkmusic.com/",
    "sameAs":["https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ","https://music.apple.com/tr/artist/i-love-pink/6840121267",
@@ -72,12 +72,12 @@
       <p>Pretty things have a&nbsp;dark side.</p>
     </section>
 
-    <!-- No embedded player for now: Spotify still lists the old songs by name (16 Dec 2026). It comes back with the first new song; the markup is in commit 0956e7a. -->
+    <!-- The artist embed keeps itself current; nothing here names a song. -->
     <section class="listen" id="listen">
       <h2>Welcome to I&nbsp;LOVE&nbsp;PINK.</h2>
-      <div class="cta">
-        <a class="btn btn-main" href="https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ" target="_blank" rel="noopener">Spotify</a>
-        <a class="btn btn-ghost" href="https://music.apple.com/tr/artist/i-love-pink/6840121267" target="_blank" rel="noopener">Apple Music</a>
+      <div class="player">
+        <div class="player-frame"><iframe title="I LOVE PINK on Spotify" src="https://open.spotify.com/embed/artist/6HPhivVMRqlrlAq3hf3kZJ?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -101,6 +101,6 @@
     <p>© <span id="year">2026</span> I LOVE PINK</p>
   </footer>
 
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=8" defer></script>
 </body>
 </html>
