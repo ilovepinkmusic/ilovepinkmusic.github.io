@@ -196,3 +196,9 @@ h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
 .mark { padding: .7rem 0; }
 .btn { font-size: .82rem; }
 @media (max-width: 480px) { .soc-k { width: 34px; height: 34px; } .soc-k svg { width: 26px; height: 26px; } .soc-n { white-space: nowrap; } }
+
+/* listen without a player: the welcome stands alone, large, in the middle */
+.listen { display: block; text-align: center; }
+.listen h2 { font-size: clamp(2rem, 7.2vw, 7.2rem); line-height: 1; letter-spacing: -.035em; }
+.listen .cta { margin-top: clamp(28px, 4vw, 56px); }
+@media (max-width: 860px) { .listen h2 { font-size: clamp(2rem, 7.4vw, 4rem); } }
