@@ -103,9 +103,9 @@ html[data-side="sweet"] .flip-dark, html[data-side="dark"] .flip-sweet { opacity
   object-fit: cover; object-position: 50% 30%; transform: scale(1.03);
 }
 .half-dark { background: #07000a; }
-.half-dark img { filter: contrast(1.08) saturate(1.15); }
+.half-dark img { filter: contrast(1.02); }
 .half-dark .scan {
-  position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .5;
+  position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .22;
   background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .55) 0 2px, transparent 2px 4px);
 }
 .half-dark::after { /* vignette into black */
@@ -113,12 +113,12 @@ html[data-side="sweet"] .flip-dark, html[data-side="dark"] .flip-sweet { opacity
   background: radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(7, 0, 10, .85) 80%);
 }
 
-/* the sweet side: the same face, inverted into daylight and washed in candy pink */
+/* the sweet side: the same photo with the lights on, washed in candy pink (a photo of a person is never inverted) */
 .half-sweet { background: #fff2f8; clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
-.half-sweet img { filter: invert(1) hue-rotate(180deg) saturate(.75) brightness(1.08) contrast(.92); }
+.half-sweet img { filter: brightness(1.75) contrast(.82) saturate(.95); }
 .half-sweet::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: soft-light;
-  background: linear-gradient(160deg, #ffc2e2, #e8c8ff 55%, #ffd6ea);
+  content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: screen; opacity: .42;
+  background: linear-gradient(160deg, #ff7fc0, #c9a0ff 55%, #ff9fd0);
 }
 .half-sweet::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
@@ -282,9 +282,9 @@ h2 { font: 800 clamp(2.2rem, 6vw, 4.6rem)/.95 var(--display); letter-spacing: -.
 /* ---------- follow ---------- */
 .follow { max-width: 1240px; margin: 0 auto; text-align: center; }
 .banner { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); margin-bottom: clamp(40px, 6vw, 70px); box-shadow: 0 30px 90px rgba(255, 45, 149, .25); }
-.banner img { width: 100%; transition: transform 1.2s var(--ease); }
+.banner img { width: 100%; filter: brightness(1.25); transition: transform 1.2s var(--ease); }
 .banner:hover img { transform: scale(1.03); }
-html[data-side="sweet"] .banner img { filter: invert(1) hue-rotate(180deg) saturate(.8) brightness(1.05); }
+html[data-side="sweet"] .banner img { filter: brightness(1.7) contrast(.88); }
 .follow h2 { font-size: clamp(1.25rem, 6.4vw, 5.4rem); letter-spacing: -.04em; white-space: nowrap; }
 .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 2rem; }
 .soc {
