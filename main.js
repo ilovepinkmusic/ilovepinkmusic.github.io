@@ -25,4 +25,30 @@
   const wake = () => { if (!still && !running && seen && !document.hidden) { running = true; requestAnimationFrame(step); } };
   new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(hero);
   document.addEventListener("visibilitychange", wake); wake();
+
+  // neon rain and embers; it rests while the page is hidden
+  const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+  let w, h, d, drops = [], raining = false;
+  const size = () => { d = Math.min(devicePixelRatio || 1, 2); w = cv.width = innerWidth * d; h = cv.height = innerHeight * d; drops = []; };
+  addEventListener("resize", size); size();
+  const drop = any => ({ x: Math.random() * w, y: any ? Math.random() * h : -20, v: (1.2 + Math.random() * 3.2) * d, s: (1 + Math.random() * 1.4) * d,
+    len: (14 + Math.random() * 60) * d, ember: Math.random() < .2, a: .2 + Math.random() * .5, ph: Math.random() * 6.28, side: (Math.random() - .5) * .4 * d });
+  const rain = now => {
+    if (document.hidden) { raining = false; return; }
+    ctx.clearRect(0, 0, w, h);
+    const n = Math.round(Math.min(64, innerWidth / 18)); while (drops.length < n) drops.push(drop(true));
+    drops.forEach((p, i) => {
+      p.y += p.v; p.x += p.side; if (p.y > h + 80) { drops[i] = drop(false); return; }
+      if (p.ember) {
+        ctx.fillStyle = `rgba(255,45,149,${p.a * (.6 + .4 * Math.sin(now / 400 + p.ph))})`; ctx.shadowColor = "#ff2d95"; ctx.shadowBlur = 12 * d;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 1.4, 0, 6.28); ctx.fill(); ctx.shadowBlur = 0;
+      } else {
+        const g = ctx.createLinearGradient(p.x, p.y - p.len, p.x, p.y); g.addColorStop(0, "rgba(255,45,149,0)"); g.addColorStop(1, `rgba(255,92,184,${p.a})`);
+        ctx.strokeStyle = g; ctx.lineWidth = p.s; ctx.beginPath(); ctx.moveTo(p.x, p.y - p.len); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+    });
+    requestAnimationFrame(rain);
+  };
+  const pour = () => { if (!still && !raining && !document.hidden) { raining = true; requestAnimationFrame(rain); } };
+  document.addEventListener("visibilitychange", pour); pour();
 })();

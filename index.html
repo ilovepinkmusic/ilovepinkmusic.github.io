@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MusicGroup","genre":["Dark pop","Alternative"],"name":"I LOVE PINK","url":"https://ilovepinkmusic.com/",
    "sameAs":["https://open.spotify.com/artist/6HPhivVMRqlrlAq3hf3kZJ","https://music.apple.com/tr/artist/i-love-pink/6840121267",
@@ -26,8 +26,11 @@
   </script>
 </head>
 <body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="nav">
-    <a class="mark" href="#top">I LOVE PINK</a>
+    <a class="mark" href="#top" aria-label="I LOVE PINK, home">I&nbsp;<span class="heart">♥</span>&nbsp;PINK</a>
     <nav class="links" aria-label="Sections">
       <a href="#listen">Listen</a>
       <a href="#follow">Follow</a>
@@ -39,12 +42,23 @@
     <section class="hero" id="hero">
       <div class="face face-dark"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/profile-wide.jpg"><img src="img/profile.jpg" alt="I LOVE PINK: a portrait in a dark studio, braids and a silver chain, pink light on the wall" width="1254" height="1254"></picture></div>
       <div class="face face-lit" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/profile-wide.jpg"><img src="img/profile.jpg" alt="" width="1254" height="1254"></picture></div>
+      <div class="scan" aria-hidden="true"></div>
       <div class="hero-type">
-        <h1 class="logo">I LOVE PINK</h1>
+        <h1 class="logo" data-text="I LOVE PINK">I LOVE PINK</h1>
         <p class="tag">Somewhere between desire and darkness.</p>
-        <a class="btn" href="#listen">Listen</a>
+        <div class="cta">
+          <a class="btn btn-main" href="#listen">Press play</a>
+          <a class="btn btn-ghost" href="#follow">Follow</a>
+        </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>dark pop</span><i>♥</i><span>alternative</span><i>♥</i><span>atmospheric</span><i>♥</i><span>hypnotic</span><i>♥</i><span>intimate</span><i>♥</i><span>addictive</span><i>♥</i>
+        <span>dark pop</span><i>♥</i><span>alternative</span><i>♥</i><span>atmospheric</span><i>♥</i><span>hypnotic</span><i>♥</i><span>intimate</span><i>♥</i><span>addictive</span><i>♥</i>
+      </div>
+    </div>
 
     <!-- Fatih's own words (16 Dec 2026), in his order, down the page -->
     <section class="words" id="about" aria-label="About I LOVE PINK">
@@ -54,6 +68,7 @@
 
     <section class="room" aria-label="Pretty things have a dark side">
       <img src="img/header.jpg" alt="The I LOVE PINK studio at night, empty, one wall lit in pink" width="2240" height="960" loading="lazy">
+      <div class="scan" aria-hidden="true"></div>
       <p>Pretty things have a&nbsp;dark side.</p>
     </section>
 
@@ -61,7 +76,8 @@
     <section class="listen" id="listen">
       <h2>Welcome to I&nbsp;LOVE&nbsp;PINK.</h2>
       <div class="player">
-        <iframe title="I LOVE PINK on Spotify" src="https://open.spotify.com/embed/artist/6HPhivVMRqlrlAq3hf3kZJ?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div class="player-frame"><iframe title="I LOVE PINK on Spotify" src="https://open.spotify.com/embed/artist/6HPhivVMRqlrlAq3hf3kZJ?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -85,6 +101,6 @@
     <p>© <span id="year">2026</span> I LOVE PINK</p>
   </footer>
 
-  <script src="main.js?v=5" defer></script>
+  <script src="main.js?v=6" defer></script>
 </body>
 </html>
