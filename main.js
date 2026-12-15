@@ -26,6 +26,23 @@
   new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(hero);
   document.addEventListener("visibilitychange", wake); wake();
 
+  // a finger laid on the face brings the light at once
+  hero.addEventListener("pointerdown", e => {
+    const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; handUntil = performance.now() + 2600;
+  });
+
+  // his sentence lights up as it climbs the screen; the studio's tubes strike once when you reach it
+  const line = document.querySelector(".between"), room = document.getElementById("room");
+  const read = () => {
+    const r = line.getBoundingClientRect(), p = still ? 1 : Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .5 + r.height * .5)));
+    line.style.setProperty("--p", p.toFixed(3));
+  };
+  let due = false;
+  addEventListener("scroll", () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; read(); }); } }, { passive: true });
+  addEventListener("resize", read); read();
+  const door = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { room.classList.add("on"); door.disconnect(); } }, { threshold: .4 });
+  door.observe(room);
+
   // neon rain and embers; it rests while the page is hidden
   const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
   let w, h, d, drops = [], raining = false;
@@ -40,8 +57,8 @@
     drops.forEach((p, i) => {
       p.y += p.v; p.x += p.side; if (p.y > h + 80) { drops[i] = drop(false); return; }
       if (p.ember) {
-        ctx.fillStyle = `rgba(255,45,149,${p.a * (.6 + .4 * Math.sin(now / 400 + p.ph))})`; ctx.shadowColor = "#ff2d95"; ctx.shadowBlur = 12 * d;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 1.4, 0, 6.28); ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = `rgba(255,45,149,${p.a * (.6 + .4 * Math.sin(now / 400 + p.ph))})`; 
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 1.4, 0, 6.28); ctx.fill(); const e = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 6); e.addColorStop(0, `rgba(255,45,149,${p.a * .5})`); e.addColorStop(1, "rgba(255,45,149,0)"); ctx.fillStyle = e; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 6, 0, 6.28); ctx.fill();
       } else {
         const g = ctx.createLinearGradient(p.x, p.y - p.len, p.x, p.y); g.addColorStop(0, "rgba(255,45,149,0)"); g.addColorStop(1, `rgba(255,92,184,${p.a})`);
         ctx.strokeStyle = g; ctx.lineWidth = p.s; ctx.beginPath(); ctx.moveTo(p.x, p.y - p.len); ctx.lineTo(p.x, p.y); ctx.stroke();
