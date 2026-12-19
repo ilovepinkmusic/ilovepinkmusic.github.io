@@ -9,11 +9,10 @@
 
   // the light: it drifts slowly between the lit cheek and the dark one, and comes when a hand moves over it
   let x = 44, y = 34, tx = x, ty = y, handUntil = 0, seen = true, running = false;
-  hero.addEventListener("pointermove", e => {
+  if (!still) hero.addEventListener("pointermove", e => {
     const r = hero.getBoundingClientRect();
     tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
     handUntil = performance.now() + 2200;
-    if (still) { x = tx; y = ty; place(); }
   });
   const place = () => { hero.style.setProperty("--x", x.toFixed(2) + "%"); hero.style.setProperty("--y", y.toFixed(2) + "%"); };
   const step = now => {
@@ -26,12 +25,12 @@
   new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(hero);
   document.addEventListener("visibilitychange", wake); wake();
 
-  // a finger laid on the face brings the light at once
-  hero.addEventListener("pointerdown", e => {
+  // Touch moves the light.
+  if (!still) hero.addEventListener("pointerdown", e => {
     const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; handUntil = performance.now() + 2600;
   });
 
-  // his sentence lights up as it climbs the screen; the studio's tubes strike once when you reach it
+  // Reveal the words and the studio light on entry.
   const line = document.querySelector(".between"), room = document.getElementById("room");
   const read = () => {
     const r = line.getBoundingClientRect(), p = still ? 1 : Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .5 + r.height * .5)));
