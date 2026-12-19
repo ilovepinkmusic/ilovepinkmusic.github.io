@@ -101,7 +101,14 @@
   for (const event of ["playing", "pause", "ended"]) audio.addEventListener(event, reflect);
   audio.addEventListener("error", () => { if (current && audio.error) unavailable(); });
   window.addEventListener("hashchange", () => select(matchHash()));
-  window.addEventListener("pagehide", () => audio.pause());
+  // Mobile handoffs can launch the music app without unloading this page.
+  function pausePreview() {
+    ++attempt;
+    audio.pause();
+  }
+  for (const link of document.querySelectorAll("a[href]")) link.addEventListener("click", pausePreview);
+  window.addEventListener("pagehide", pausePreview);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pausePreview(); });
   select(matchHash());
   document.querySelector(".edits").hidden = false;
 
