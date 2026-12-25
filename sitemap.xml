@@ -7,12 +7,18 @@
     <image:image><image:loc>https://ilovepinkmusic.com/img/share.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ilovepinkmusic.com/songs/</loc>
+    <loc>https://ilovepinkmusic.com/discography/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://ilovepinkmusic.com/about/</loc>
+    <loc>https://ilovepinkmusic.com/songs/cant-play-it-cool/</loc>
     <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/cant-play-it-cool/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/bad-for-my-sleep/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/bad-for-my-sleep/cover.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ilovepinkmusic.com/songs/put-me-on-speaker/</loc>
