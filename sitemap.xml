@@ -6,4 +6,37 @@
     <image:image><image:loc>https://ilovepinkmusic.com/img/profile.jpg</image:loc></image:image>
     <image:image><image:loc>https://ilovepinkmusic.com/img/share.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/put-me-on-speaker/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/put-me-on-speaker/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/i-miss-being-broke-with-you/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/i-miss-being-broke-with-you/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/two-blocks-early/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/two-blocks-early/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/who-do-i-call-when-i-win/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/who-do-i-call-when-i-win/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ilovepinkmusic.com/songs/ask-me-twice/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ilovepinkmusic.com/songs/ask-me-twice/cover.jpg</image:loc></image:image>
+  </url>
 </urlset>
